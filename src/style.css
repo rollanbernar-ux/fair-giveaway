@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #17140c);
+  --ink: light-dark(#1a160b, #f6f0df);
+  --soft: light-dark(#645c48, #b9b09a);
+  --line: light-dark(#d9d2bf, #453f2f);
+  --panel: light-dark(#fff6cf, #282315);
+  --sun: light-dark(#ffd21f, #e9b800);
+  --on-sun: #1a160b;
+  --pink: #d4004b;
+  --pink-text: light-dark(#c00044, #ff7fa8);
+  --ok: light-dark(#0a6b3d, #6fdca4);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100% }
+.band { padding: clamp(24px, 4vw, 48px) max(5vw, 16px); }
+.band > * { max-width: 1080px; margin-inline: auto }
+
+header { background: var(--sun); color: var(--on-sun) }
+header.band { padding-top: 12px }
+nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 24px }
+.tab { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 8px 0; color: inherit; font-weight: 600 }
+.tab[aria-pressed=true] { border-color: currentColor }
+.quiet { margin-left: auto; font-weight: 400 }
+h1 { font-size: clamp(34px, 7vw, 52px); line-height: 1.05; letter-spacing: -.02em; font-weight: 800; margin-block: 0 10px }
+.lead { margin-block: 0 24px }
+header > .lead { max-width: 1080px } .lead { text-wrap: pretty }
+
+/* The raffle ticket: a stub with holes, and the number that matters. */
+.ticket { display: grid; grid-template-columns: 56px 1fr; color: #fff; filter: drop-shadow(0 5px 0 rgb(26 22 11 / .22)) }
+.stub, .face { background: var(--pink); }
+.stub { border-radius: 10px 0 0 10px; border-right: 3px dashed var(--sun); background-image: repeating-linear-gradient(#fff0 0 9px, #ffffff59 9px 11px); background-size: 24px 100%; background-repeat: no-repeat; background-position: center }
+.face { padding: 20px clamp(16px, 4vw, 32px); border-radius: 0 10px 10px 0; display: grid; gap: 2px;
+  -webkit-mask: radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) ; mask: radial-gradient(circle 14px at 100% 50%, #0000 98%, #000) }
+.face strong { font-size: clamp(38px, 11vw, 84px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.face strong.long { font-size: clamp(26px, 6.4vw, 56px) }
+
+h2 { font-size: 25px; line-height: 1.15; margin: 0 0 12px; font-weight: 750 }
+section { padding-block: 22px }
+.cols { display: grid; gap: 0 48px }
+@media (min-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+label, legend { display: block; font-weight: 600; margin: 12px 0 4px; padding: 0 }
+.hint, small { color: var(--soft); font-size: 15px; line-height: 1.4; margin: 6px 0 0; font-weight: 400 }
+small { display: block }
+input, textarea, select, button, .btn { font: inherit; font-size: 16px; color: var(--ink) }
+input:not([type=radio], [type=checkbox]), textarea, select { width: 100%; min-height: 46px; padding: 9px 12px; background: var(--bg); border: 1.5px solid var(--soft); border-radius: 8px }
+textarea { resize: vertical; line-height: 1.45; display: block }
+#list, #record { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 16px }
+input[type=radio], input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--pink); margin: 0; flex: none }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 16px; align-items: end }
+button, .btn { min-height: 46px; padding: 9px 16px; border-radius: 8px; border: 1.5px solid var(--soft); background: none; cursor: pointer; font-weight: 600; margin: 0; display: inline-flex; align-items: center; text-align: start }
+.solid { background: var(--pink); border-color: var(--pink); color: #fff }
+.big { font-size: 19px; min-height: 58px; padding-inline: 28px; margin-top: 18px }
+@media (max-width: 599px) { .big { width: 100%; justify-content: center } }
+:focus-visible { outline: 3px solid light-dark(#0050d8, #8fb8ff); outline-offset: 2px }
+.sr { position: absolute; opacity: 0; width: 1px !important; height: 1px; min-height: 0 !important; padding: 0 !important }
+.sr:focus-visible + *, .btn:has(+ .sr:focus-visible) { outline: 3px solid light-dark(#0050d8, #8fb8ff); outline-offset: 2px }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px }
+.note, .similar, .panel { background: var(--panel); padding: 14px 16px; border-radius: 8px }
+.note { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-block: 0 }
+.similar { margin-bottom: 12px } .similar p { margin: 0 }
+.names { overflow-wrap: anywhere; font-weight: 600 }
+.bad { color: var(--pink-text); margin: 12px 0 0; padding: 0; list-style: none; font-size: 16px; overflow-wrap: anywhere } .bad p { margin: 0 }
+.tools { margin: 0 0 8px } .tools input { flex: 1 1 200px; width: auto }
+.seg { display: flex; flex-wrap: wrap; gap: 6px }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+#people { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+#people li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0 }
+#people .tick { display: grid; place-items: center; min-height: 44px; margin: 0; cursor: pointer }
+#people b { overflow-wrap: anywhere } #people li.off b { font-weight: 500; color: var(--soft) }
+#people span { display: block; font-size: 15px; color: var(--soft); overflow-wrap: anywhere }
+#people li.off .why { color: var(--pink-text) }
+#people select { width: auto; max-width: 36vw; margin-left: 10px }
+@media (max-width: 599px) { #people select { grid-column: 2 / -1; max-width: 100%; justify-self: start; margin: 6px 0 4px } #people i { display: none } }
+#people .none { display: block; padding: 14px 0; color: var(--soft) }
+#more { margin-top: 12px }
+.picked { position: sticky; bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 10px; margin-top: 12px }
+.picked button { color: inherit; border-color: currentColor } .picked span { margin-right: auto }
+fieldset { border: 0; margin: 0; padding: 0 }
+.choice { display: flex; gap: 12px; font-weight: 400; padding: 10px 0; cursor: pointer; margin: 0 }
+#when { padding: 0 0 10px 34px } #when label { margin-top: 0 }
+.places { list-style: none; padding: 0; margin: 0 0 18px } .places li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid }
+.places b { font-size: 21px; overflow-wrap: anywhere } .places small { margin: 0 } .places .res b { font-size: 17px; font-weight: 500 }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 16px; margin: 12px 0 0 }
+details { margin-top: 16px } summary { cursor: pointer; padding: 10px 0; font-weight: 600 }
+.clock { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 18px 0 0 }
+.verdict { font-size: 27px; font-weight: 800; margin: 20px 0 8px } .verdict.good { color: var(--ok) } .verdict.no { color: var(--pink-text) }
+.checks { padding-left: 20px; margin: 0 } .checks .no { color: var(--pink-text); font-weight: 600 }
+code { overflow-wrap: anywhere; font-size: 15px }
+a { color: inherit; text-underline-offset: 3px }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px } footer p { margin-block: 0 }

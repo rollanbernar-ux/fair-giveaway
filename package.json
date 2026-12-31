@@ -1,0 +1,9 @@
+{
+  "name": "fair-giveaway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Counts giveaway entrants, merges repeats and draws a winner that anyone can check.",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

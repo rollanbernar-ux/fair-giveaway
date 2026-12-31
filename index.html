@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Честный розыгрыш</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Counts giveaway entrants, merges repeats and draws a winner that anyone can check. Works on a phone, the list stays on the device.">
+<!-- The browser itself keeps the promise that the list goes nowhere: only the public number may be fetched. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src https://api.drand.sh; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="band">
+  <nav><button type="button" id="tab-draw" class="tab" aria-pressed="true" data-t="tabDraw"></button><button type="button" id="tab-check" class="tab" aria-pressed="false" data-t="tabCheck"></button><button type="button" id="lang" class="tab quiet"></button></nav>
+  <h1 data-t="title">Честный розыгрыш</h1>
+  <p class="lead" data-t="lead">Вставьте комментарии под постом. Страница посчитает участников, уберёт повторы и выберет победителя.</p>
+  <div id="ticket" class="ticket" aria-live="polite"><div class="stub"></div><div class="face"><span id="t-label"></span><strong id="t-big"></strong><span id="t-small"></span></div></div>
+</header>
+
+<main id="view-draw" class="band">
+  <div id="edit">
+    <p id="sample-note" class="note"><span data-t="sample"></span> <button type="button" id="own" class="solid" data-t="own"></button></p>
+    <div class="cols">
+      <section>
+        <h2 data-t="list"></h2>
+        <label for="list" data-t="listLabel"></label>
+        <textarea id="list" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="list-hint"></textarea>
+        <p class="hint" id="list-hint" data-t="listHint"></p>
+        <div class="row"><label class="btn" for="file" data-t="file"></label><input type="file" id="file" class="sr" accept=".csv,.tsv,.txt,text/csv,text/plain"><button type="button" id="clear" data-t="clear"></button><button type="button" id="undo" data-t="undo" hidden></button></div>
+        <p id="file-bad" class="bad" role="alert" hidden data-t="fileBad"></p>
+        <div id="unread" class="bad" hidden></div>
+      </section>
+      <section>
+        <h2 data-t="rules"></h2>
+        <div class="nums">
+          <div><label for="friends" data-t="friends"></label><input id="friends" type="number" inputmode="numeric" min="0" max="50"></div>
+          <div><label for="winners" data-t="winners"></label><input id="winners" type="number" inputmode="numeric" min="1" max="1000"></div>
+          <div><label for="reserves" data-t="reserves"></label><input id="reserves" type="number" inputmode="numeric" min="0" max="1000"></div>
+        </div>
+        <label for="groups" data-t="groups"></label>
+        <textarea id="groups" rows="3" spellcheck="false" aria-describedby="groups-hint"></textarea>
+        <p class="hint" id="groups-hint" data-t="groupsHint"></p>
+        <label for="excluded" data-t="excluded"></label>
+        <textarea id="excluded" rows="2" spellcheck="false" autocapitalize="off" aria-describedby="excluded-hint"></textarea>
+        <p class="hint" id="excluded-hint" data-t="excludedHint"></p>
+      </section>
+    </div>
+    <section>
+      <h2 data-t="people"></h2>
+      <div id="similar"></div>
+      <div class="row tools"><input id="search" type="search" autocapitalize="off" autocomplete="off"><div class="seg" id="filter"></div></div>
+      <ul id="people"></ul>
+      <button type="button" id="more" hidden></button>
+      <div id="picked" class="picked" hidden></div>
+    </section>
+    <section>
+      <h2 data-t="draw"></h2>
+      <div class="cols">
+        <div>
+          <label for="title" data-t="drawTitle"></label>
+          <input id="title" type="text" maxlength="120" autocomplete="off">
+        </div>
+        <fieldset>
+          <legend data-t="how"></legend>
+          <label class="choice"><input type="radio" name="source" id="s-device" value="device"><span><b data-t="device"></b><small data-t="deviceHint"></small></span></label>
+          <label class="choice"><input type="radio" name="source" id="s-drand" value="drand"><span><b data-t="drand"></b><small data-t="drandHint"></small></span></label>
+          <div id="when" hidden><label for="time" data-t="time"></label><input id="time" type="datetime-local"></div>
+        </fieldset>
+      </div>
+      <ul id="warnings" class="bad" hidden></ul>
+      <button type="button" id="go" class="solid big"></button>
+    </section>
+  </div>
+  <section id="locked" hidden></section>
+  <section id="result" hidden></section>
+</main>
+
+<main id="view-check" class="band" hidden>
+  <section>
+    <h2 data-t="check"></h2>
+    <p class="hint" data-t="checkHint"></p>
+    <label for="record" data-t="checkLabel"></label>
+    <textarea id="record" rows="8" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="row"><button type="button" id="check-go" class="solid" data-t="checkGo"></button></div>
+    <div id="verdict" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="band"><p data-t="footer"></p></footer>
+<script src="src/core.js"></script>
+<script src="src/texts.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
